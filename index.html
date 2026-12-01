@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#123c35">
-  <title>Un diciembre para recordar · Calendario de Adviento</title>
+  <title>Calendario pro67 · Calendario de Adviento</title>
   <style>
     :root {
       color-scheme: light;
@@ -259,6 +259,27 @@
       outline: 3px solid var(--gold);
       outline-offset: 3px;
       border-radius: 50%;
+    }
+
+    html.is-mobile .gift-bow-piece {
+      background-image: url("moño-recorte.png"), linear-gradient(90deg, transparent 46%, #3b0717 46%, #3b0717 54%, transparent 54%);
+      background-size: 100% auto, 100% 100%;
+    }
+
+    html.is-mobile .gift-scissors-trigger {
+      box-sizing: border-box;
+      right: 10px;
+      width: clamp(100px, 30vw, 132px);
+      padding: 8px;
+      border: 1px solid rgba(255,250,240,.55);
+      border-radius: 50%;
+      background: rgba(8,40,36,.75);
+      box-shadow: 0 5px 16px rgba(0,0,0,.32);
+      touch-action: manipulation;
+    }
+
+    html.is-mobile .gift-scissors-trigger:hover:not(:disabled) {
+      transform: translateY(-50%);
     }
 
     .gift-cover.is-cutting .gift-scissors-trigger {
@@ -633,8 +654,8 @@
   <main class="page">
     <header class="intro">
       <div class="eyebrow">Una sorpresa cada día</div>
-      <h1>Un diciembre <span>para recordar</span></h1>
-      <p class="subtitle">31 pequeños regalos para llenar el mes de magia. Cada regalo se abre cuando llega su día.</p>
+      <h1>Calendario <span>pro67</span></h1>
+      <p class="subtitle">31 pequeños regalos. Cada regalo se abre cuando llega su día.</p>
     </header>
 
     <section class="calendar-frame" aria-label="Calendario de Adviento de diciembre">
@@ -675,6 +696,15 @@
   </dialog>
 
   <script>
+    const mobileLayoutQuery = window.matchMedia("(max-width: 650px), (hover: none) and (pointer: coarse)");
+
+    function updateDeviceLayout() {
+      document.documentElement.classList.toggle("is-mobile", mobileLayoutQuery.matches);
+    }
+
+    updateDeviceLayout();
+    window.addEventListener("resize", updateDeviceLayout);
+
     const lluvia = document.getElementById("fondo-lluvia");
     const imagenesLluvia = ["pibble1.jpg", "perro1.jpg"];
 
@@ -750,7 +780,7 @@
       if (event.target === giftCover && event.animationName === "hide-gift-cover") {
         daysContainer.inert = false;
         intro.classList.add("is-visible");
-        setTimeout(() => calendarFrame.classList.remove("is-opening"), 1200);
+        setTimeout(() => calendarFrame.classList.remove("is-opening"), 500);
       }
     });
 
