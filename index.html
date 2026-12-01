@@ -608,6 +608,51 @@
     .close-button:hover { background: var(--forest-deep); }
     .close-button:focus-visible { outline: 3px solid #c7a65e; outline-offset: 3px; }
 
+    .letter-button {
+      position: relative;
+      margin: 0 0 18px;
+      padding: 10px 16px;
+      border: 1px solid #b59655;
+      border-radius: 3px;
+      color: #705b34;
+      background: #fffdf6;
+      cursor: pointer;
+      font: 600 11px/1.4 "Trebuchet MS", sans-serif;
+      letter-spacing: .04em;
+    }
+
+    .letter-button:hover { background: #f5eedf; }
+    .letter-button:focus-visible { outline: 3px solid #c7a65e; outline-offset: 3px; }
+
+    .audio-status {
+      margin: 10px 0 0;
+      color: #5f6b61;
+      font: 12px/1.5 "Trebuchet MS", sans-serif;
+    }
+
+    .audio-play-button {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 1;
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      padding: 0 0 0 2px;
+      border: 0;
+      border-radius: 50%;
+      color: #fff;
+      background: #1685ee;
+      box-shadow: 0 2px 6px rgba(0,0,0,.2);
+      cursor: pointer;
+      font: 14px/1 Arial, sans-serif;
+    }
+
+    .audio-play-button:hover:not(:disabled) { background: #096ccc; }
+    .audio-play-button:focus-visible { outline: 3px solid #9bcaff; outline-offset: 3px; }
+    .audio-play-button:disabled { cursor: default; opacity: .7; }
+
     @media (max-width: 650px) {
       body { padding: 32px 14px 38px; }
       .intro { margin-bottom: 25px; }
@@ -689,6 +734,16 @@
         <p class="letter-body">Quiero que sepas que eres la persona mas especial de toda mi vida, por que tu eres mi vida jsjsjsj. Este regalo sera en perosna.</p>
         <p class="letter-signoff"></p>
       </article>
+      <button class="audio-play-button" id="day-two-audio-button" type="button" aria-label="Reproducir la canción" title="Reproducir la canción" hidden>▶</button>
+      <audio id="day-two-audio" preload="none">
+        <source src="Pibblesing.mp3" type="audio/mpeg">
+      </audio>
+      <p class="audio-status" id="day-two-audio-status" role="status" aria-live="polite" hidden></p>
+      <button class="letter-button" id="day-two-letter-button" type="button" hidden>mira popo</button>
+      <article class="letter" id="day-two-letter" aria-label="Carta especial del día dos" hidden>
+        <p class="letter-greeting">Para Añeczia plo</p>
+        <p class="letter-body">Oñaaaaa, quiero decirte que a pesar que ya hemos pasado más de un año juntos siempre es divertido estar contigo, me gustan las risas, los abrazos, siempre encontramos la manera de divertirnos juntos y eres realmente especial para mi, te amo tanto que quiero ponerte a ti primero, quiero apoyarte en todo lo que pueda tu y yo juntos contra lo que venga, JSJSJJS te amo.</p>
+      </article>
       <form method="dialog">
         <button class="close-button">vueno</button>
       </form>
@@ -761,6 +816,11 @@
     const icon = document.getElementById("surprise-icon");
     const kicker = document.getElementById("surprise-kicker");
     const dayOneLetter = document.getElementById("day-one-letter");
+    const dayTwoLetter = document.getElementById("day-two-letter");
+    const dayTwoLetterButton = document.getElementById("day-two-letter-button");
+    const dayTwoAudioButton = document.getElementById("day-two-audio-button");
+    const dayTwoAudio = document.getElementById("day-two-audio");
+    const dayTwoAudioStatus = document.getElementById("day-two-audio-status");
     const closeButton = dialog.querySelector(".close-button");
     const intro = document.querySelector(".intro");
     const calendarFrame = document.querySelector(".calendar-frame");
@@ -790,43 +850,62 @@
       console.warn("No se pudo limpiar el estado anterior del calendario.", error);
     }
 
-    const DIA_DE_PRUEBA_FUERA_DE_DICIEMBRE = 0;
-
     function getUnlockedDay() {
       const today = new Date();
       return today.getMonth() === 11
         ? today.getDate()
-        : DIA_DE_PRUEBA_FUERA_DE_DICIEMBRE;
+        : 0;
     }
 
     function updateDayState(button, dayNumber, unlockedDay) {
-      const unlocked = dayNumber === unlockedDay;
-      button.classList.toggle("is-locked", !unlocked);
-      button.classList.toggle("is-opened", unlocked && openedDays.includes(dayNumber));
-      button.querySelector(".day-mark").textContent = unlocked
+      const available = dayNumber <= unlockedDay;
+      button.classList.toggle("is-locked", !available);
+      button.classList.toggle("is-opened", available && openedDays.includes(dayNumber));
+      button.querySelector(".day-mark").textContent = available
         ? decorations[(dayNumber - 1) % decorations.length]
         : "🔒";
       button.setAttribute(
         "aria-label",
-        unlocked
+        available
           ? `Abrir sorpresa del día ${dayNumber}`
-          : dayNumber < unlockedDay
-            ? `Día ${dayNumber} cerrado`
-            : `Día ${dayNumber} bloqueado; se abre el ${dayNumber} de diciembre`
+          : `Día ${dayNumber} bloqueado; se abre el ${dayNumber} de diciembre`
       );
+    }
+
+    function refreshDayStates() {
+      const unlockedDay = getUnlockedDay();
+      daysContainer.querySelectorAll(".day").forEach(button => {
+        updateDayState(button, Number(button.dataset.day), unlockedDay);
+      });
+    }
+
+    function playDayTwoAudio() {
+      dayTwoAudioStatus.textContent = "";
+      dayTwoAudioStatus.hidden = true;
+      const playback = dayTwoAudio.play();
+      if (playback) {
+        playback.catch(error => {
+          dayTwoAudioStatus.textContent = "No se pudo iniciar la canción. Comprueba el archivo Pibblesing.mp3.";
+          dayTwoAudioStatus.hidden = false;
+          console.warn("No se pudo reproducir Pibblesing.mp3.", error);
+        });
+      }
     }
 
     function openDay(dayNumber, button) {
       const unlockedDay = getUnlockedDay();
-      closeButton.textContent = dayNumber === unlockedDay
+      closeButton.textContent = dayNumber <= unlockedDay
         ? "muy pibble fantastico"
         : "vueno";
       daysContainer.querySelectorAll(".day").forEach(dayButton => {
         updateDayState(dayButton, Number(dayButton.dataset.day), unlockedDay);
       });
 
-      if (dayNumber !== unlockedDay) {
+      if (dayNumber > unlockedDay) {
         dayOneLetter.hidden = true;
+        dayTwoLetter.hidden = true;
+        dayTwoLetterButton.hidden = true;
+        dayTwoAudioButton.hidden = true;
         message.hidden = false;
         icon.textContent = "🔒";
         kicker.textContent = "Todavía no se desbloquea";
@@ -838,6 +917,9 @@
 
       const isDayOne = dayNumber === 1;
       dayOneLetter.hidden = !isDayOne;
+      dayTwoLetter.hidden = true;
+      dayTwoLetterButton.hidden = dayNumber !== 2;
+      dayTwoAudioButton.hidden = dayNumber !== 2;
       message.hidden = isDayOne;
       icon.textContent = isDayOne ? "✉" : "✧";
       kicker.textContent = isDayOne ? "El primer regalo" : "Una sorpresa para ti";
@@ -851,6 +933,32 @@
       }
     }
 
+    dayTwoAudioButton.addEventListener("click", () => {
+      if (dayTwoAudio.paused) {
+        if (dayTwoAudio.ended) {
+          dayTwoAudio.currentTime = 0;
+        }
+        playDayTwoAudio();
+      }
+    });
+
+    dayTwoAudio.addEventListener("error", () => {
+      dayTwoAudioStatus.textContent = "No se pudo cargar la canción. Comprueba el archivo Pibblesing.mp3.";
+      dayTwoAudioStatus.hidden = false;
+    });
+
+    dayTwoLetterButton.addEventListener("click", () => {
+      dayTwoLetter.hidden = false;
+      message.hidden = true;
+      icon.textContent = "✉";
+      kicker.textContent = "Una carta para ti";
+    });
+
+    dialog.addEventListener("close", () => {
+      dayTwoAudio.pause();
+      dayTwoAudio.currentTime = 0;
+    });
+
     const unlockedDay = getUnlockedDay();
     for (let day = 1; day <= 31; day += 1) {
       const button = document.createElement("button");
@@ -862,6 +970,13 @@
       updateDayState(button, day, unlockedDay);
       daysContainer.appendChild(button);
     }
+
+    window.setInterval(refreshDayStates, 30000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        refreshDayStates();
+      }
+    });
   </script>
 </body>
 </html>
