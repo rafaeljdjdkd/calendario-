@@ -952,6 +952,12 @@
       message.hidden = true;
       icon.textContent = "✉";
       kicker.textContent = "Una carta para ti";
+      if (dayTwoAudio.paused) {
+        if (dayTwoAudio.ended) {
+          dayTwoAudio.currentTime = 0;
+        }
+        playDayTwoAudio();
+      }
     });
 
     dialog.addEventListener("close", () => {
