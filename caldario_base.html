@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123c35">
+  <title>Un diciembre para recordar · Calendario de Adviento</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --forest: #123c35;
+      --forest-deep: #0c2e29;
+      --cream: #fffaf0;
+      --paper: #f5eedf;
+      --gold: #d7b66c;
+      --red: #a8433d;
+      --ink: #213b34;
+      --muted: #78847a;
+      --door-sage: #e7eee2;
+      --door-rose: #f2e3dc;
+      --door-gold: #eee8d7;
+      --door-ice: #e5eeec;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 46px 22px 56px;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% -8%, rgba(222,198,135,.17), transparent 42%),
+        radial-gradient(ellipse at 50% 48%, rgba(39,92,76,.28), transparent 65%),
+        radial-gradient(circle at 8% 18%, rgba(215,182,108,.13) 0 1px, transparent 2px),
+        radial-gradient(circle at 90% 30%, rgba(255,255,255,.14) 0 1px, transparent 2px),
+        linear-gradient(145deg, #123c35, #0b2b27 70%, #163e36);
+      background-size: auto, auto, 46px 46px, 58px 58px, auto;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    body::before,
+    body::after {
+      position: fixed;
+      z-index: -1;
+      color: rgba(240, 222, 174, .13);
+      font-family: "Segoe UI Symbol", sans-serif;
+      pointer-events: none;
+    }
+
+    body::before {
+      content: "✳";
+      top: 8%;
+      left: 3%;
+      font-size: clamp(90px, 18vw, 240px);
+    }
+
+    body::after {
+      content: "✧";
+      right: 4%;
+      bottom: 4%;
+      font-size: clamp(110px, 20vw, 270px);
+    }
+
+    .fondo-lluvia {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .fondo-lluvia .gota {
+      position: absolute;
+      top: -180px;
+      width: clamp(100px, 12vw, 180px);
+      height: clamp(100px, 12vw, 180px);
+      object-fit: contain;
+      animation: lluvia-de-imagenes 21s linear infinite;
+    }
+
+    .fondo-lluvia .gota-perro {
+      width: clamp(115px, 13.8vw, 207px);
+      height: clamp(115px, 13.8vw, 207px);
+    }
+
+    @media (max-width: 650px) {
+      .fondo-lluvia .gota {
+        width: clamp(88px, 24vw, 125px);
+        height: clamp(88px, 24vw, 125px);
+      }
+
+      .fondo-lluvia .gota-perro {
+        width: clamp(101px, 27.6vw, 144px);
+        height: clamp(101px, 27.6vw, 144px);
+      }
+
+      .fondo-lluvia .gota:nth-child(n + 5) { display: none; }
+      .fondo-lluvia .gota:nth-child(1) { left: 0 !important; }
+      .fondo-lluvia .gota:nth-child(2) { left: 26% !important; }
+      .fondo-lluvia .gota:nth-child(3) { left: 52% !important; }
+      .fondo-lluvia .gota:nth-child(4) { left: 78% !important; }
+    }
+
+    @keyframes lluvia-de-imagenes {
+      0% { transform: translateY(-180px) rotate(-2deg); }
+      50% { transform: translateY(48vh) rotate(2deg); }
+      100% { transform: translateY(calc(100vh + 180px)) rotate(-2deg); }
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 1030px);
+      margin: 0 auto;
+    }
+
+    .intro {
+      margin: 0 auto 22px;
+      opacity: 0;
+      color: var(--cream);
+      text-shadow: 0 2px 20px rgba(0,0,0,.12);
+      text-align: center;
+      visibility: hidden;
+    }
+
+    .intro.is-visible {
+      animation: reveal-intro .7s ease-out both;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 13px;
+      color: #e8d39b;
+      font: 600 11px/1.2 "Trebuchet MS", sans-serif;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      text-shadow: none;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      width: 25px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+      opacity: .7;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(36px, 5vw, 54px);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1.04;
+    }
+
+    h1 span {
+      display: block;
+      margin-top: 5px;
+      color: #e6ca82;
+      font-style: italic;
+    }
+
+    .subtitle {
+      margin: 11px auto 0;
+      color: rgba(255,250,240,.79);
+      font: 15px/1.7 "Trebuchet MS", sans-serif;
+      letter-spacing: .02em;
+    }
+
+    .calendar-frame {
+      position: relative;
+      padding: clamp(16px, 2.5vw, 25px);
+      border: 1px solid rgba(226, 205, 151, .8);
+      border-radius: 12px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.8), transparent 42%),
+        radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.75), transparent 65%),
+        var(--cream);
+      box-shadow: 0 30px 75px rgba(0,0,0,.3), 0 8px 20px rgba(0,0,0,.13), inset 0 1px rgba(255,255,255,.9);
+    }
+
+    .gift-cover {
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 11px;
+      background: transparent;
+    }
+
+    .gift-cover.is-cutting {
+      animation: hide-gift-cover 1ms 1.85s forwards;
+    }
+
+    .gift-paper-piece {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      background: url("papel.jpg") center / cover;
+      box-shadow: inset 0 0 0 9px rgba(255,255,255,.12), inset 0 0 0 10px rgba(255,255,255,.2);
+    }
+
+    .gift-cover.is-cutting .gift-paper-piece,
+    .gift-cover.is-cutting .gift-bow-piece {
+      animation: tear-gift-piece 1.8s cubic-bezier(.25,.65,.35,1) forwards;
+    }
+
+    .gift-paper-top,
+    .gift-bow-top {
+      --tear-out: translateY(-110%) rotate(-1deg);
+      clip-path: polygon(0 0, 100% 0, 100% 48%, 95% 51%, 89% 46%, 83% 50%, 77% 46%, 71% 51%, 65% 46%, 59% 50%, 53% 46%, 47% 51%, 41% 46%, 35% 50%, 29% 46%, 23% 51%, 17% 46%, 11% 50%, 5% 46%, 0 48%);
+    }
+
+    .gift-paper-bottom,
+    .gift-bow-bottom {
+      --tear-out: translateY(110%) rotate(1deg);
+      clip-path: polygon(0 46%, 5% 44%, 11% 48%, 17% 44%, 23% 49%, 29% 44%, 35% 48%, 41% 44%, 47% 49%, 53% 44%, 59% 48%, 65% 44%, 71% 49%, 77% 44%, 83% 48%, 89% 44%, 95% 49%, 100% 46%, 100% 100%, 0 100%);
+    }
+
+    .gift-bow-piece {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: url("moño-recorte.png") center / cover no-repeat;
+      pointer-events: none;
+    }
+
+    .gift-scissors-trigger {
+      position: absolute;
+      z-index: 4;
+      top: 50%;
+      right: clamp(12px, 3vw, 36px);
+      width: clamp(110px, 20vw, 220px);
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      transform: translateY(-50%);
+    }
+
+    .gift-scissors-trigger img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 3px 3px rgba(0,0,0,.55));
+      mix-blend-mode: screen;
+    }
+
+    .gift-scissors-trigger:hover:not(:disabled) {
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .gift-scissors-trigger:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 50%;
+    }
+
+    .gift-cover.is-cutting .gift-scissors-trigger {
+      pointer-events: none;
+      animation: cut-gift-paper 1.8s cubic-bezier(.25,.65,.35,1) forwards;
+    }
+
+    .calendar-frame > :not(.gift-cover) {
+      transition: filter .35s ease;
+    }
+
+    .calendar-frame.is-opening > :not(.gift-cover) {
+      filter: blur(2px);
+    }
+
+    @keyframes reveal-intro {
+      from { opacity: 0; transform: translateY(-8px); visibility: hidden; }
+      to { opacity: 1; transform: translateY(0); visibility: visible; }
+    }
+
+    @keyframes cut-gift-paper {
+      0% { right: clamp(12px, 3vw, 36px); transform: translateY(-50%) rotate(0); }
+      20% { transform: translateY(-43%) rotate(3deg); }
+      40% { transform: translateY(-57%) rotate(-3deg); }
+      60% { transform: translateY(-43%) rotate(3deg); }
+      80% { transform: translateY(-57%) rotate(-3deg); }
+      100% { right: 110%; opacity: 0; transform: translateY(-50%) rotate(-1deg); }
+    }
+
+    @keyframes tear-gift-piece {
+      100% { filter: drop-shadow(0 5px 5px rgba(0,0,0,.22)); opacity: 0; transform: var(--tear-out); }
+    }
+
+    @keyframes hide-gift-cover {
+      to { visibility: hidden; }
+    }
+
+    .calendar-frame::before {
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(184, 155, 91, .34);
+      border-radius: 7px;
+      content: "";
+      pointer-events: none;
+    }
+
+    .calendar-topline {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 3px 13px;
+      color: #718078;
+      font: 600 10px/1.4 "Trebuchet MS", sans-serif;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .calendar-topline .ornament {
+      color: #b59655;
+      font-size: 15px;
+      letter-spacing: .35em;
+    }
+
+    .days {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      grid-auto-rows: minmax(48px, auto);
+      gap: clamp(7px, 1vw, 11px);
+    }
+
+    .day {
+      position: relative;
+      display: flex;
+      min-height: 48px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 6px;
+      overflow: hidden;
+      border: 1px solid rgba(150, 124, 72, .3);
+      border-radius: 9px;
+      color: var(--ink);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.72), rgba(255,255,255,0) 58%),
+        var(--door-color, #f2ead8);
+      box-shadow: 0 3px 0 rgba(150,124,72,.16), 0 7px 14px rgba(48,50,35,.08), inset 0 1px rgba(255,255,255,.8);
+      cursor: pointer;
+      font: inherit;
+      transition: transform .22s ease, box-shadow .22s ease, color .22s ease, background .22s ease, border-color .22s ease;
+    }
+
+    .day::before,
+    .day::after {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border: 1px solid rgba(150,124,72,.26);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .day::before { top: -9px; left: -9px; }
+    .day::after { right: -9px; bottom: -9px; }
+
+    .day:hover {
+      z-index: 1;
+      transform: translateY(-4px) rotate(-.7deg);
+      border-color: rgba(165, 133, 69, .65);
+      box-shadow: 0 6px 0 rgba(150,124,72,.13), 0 13px 22px rgba(48,50,35,.16), inset 0 1px rgba(255,255,255,.9);
+    }
+
+    .day:focus-visible {
+      z-index: 2;
+      outline: 3px solid #c7a65e;
+      outline-offset: 3px;
+    }
+
+    .day-number {
+      font-size: clamp(23px, 2.6vw, 31px);
+      line-height: 1;
+    }
+
+    .day-mark {
+      color: #a18b60;
+      font: 13px/1 "Segoe UI Symbol", sans-serif;
+    }
+
+    .day:nth-child(4n + 1) { --door-color: var(--door-sage); }
+    .day:nth-child(7n + 2) { --door-color: var(--door-rose); }
+    .day:nth-child(9n + 4) { --door-color: var(--door-gold); }
+    .day:nth-child(11n + 6) { --door-color: var(--door-ice); }
+
+    .day:nth-child(8n + 1) {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .day:nth-child(7n + 4) { grid-row: span 2; }
+
+    .day.is-locked {
+      color: #64736a;
+    }
+
+    .day.is-locked .day-mark {
+      position: relative;
+      width: 13px;
+      height: 12px;
+      color: transparent;
+      font-size: 0;
+    }
+
+    .day.is-locked .day-mark::before {
+      position: absolute;
+      top: 0;
+      left: 3px;
+      width: 6px;
+      height: 7px;
+      border: 1.5px solid #718078;
+      border-bottom: 0;
+      border-radius: 6px 6px 0 0;
+      content: "";
+    }
+
+    .day.is-locked .day-mark::after {
+      position: absolute;
+      right: 1px;
+      bottom: 0;
+      left: 1px;
+      height: 7px;
+      border-radius: 2px;
+      background: #718078;
+      content: "";
+    }
+
+    .day.is-opened {
+      border-color: #c9ab65;
+      color: var(--cream);
+      background: linear-gradient(145deg, #bd5a50, #913b36);
+      box-shadow: 0 3px 0 #76312d, 0 7px 15px rgba(48,50,35,.14), inset 0 1px rgba(255,255,255,.18);
+    }
+
+    .day.is-opened .day-mark { color: #f2d89a; }
+    .day.is-opened::before,
+    .day.is-opened::after { border-color: rgba(255,250,240,.33); }
+
+    .day.is-opened:hover { box-shadow: 0 8px 0 #76312d, 0 15px 20px rgba(48,50,35,.15); }
+
+    .calendar-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px 0 0;
+      color: #768178;
+      font: 12px/1.5 "Trebuchet MS", sans-serif;
+      letter-spacing: .05em;
+      text-align: center;
+    }
+
+    .calendar-footer span { color: #b59655; }
+
+    dialog {
+      width: min(calc(100% - 32px), 430px);
+      padding: 0;
+      border: 1px solid #d5bd82;
+      border-radius: 8px;
+      color: var(--ink);
+      background: var(--cream);
+      box-shadow: 0 24px 80px rgba(0,0,0,.35);
+    }
+
+    dialog::backdrop {
+      background: rgba(5, 23, 20, .72);
+      backdrop-filter: blur(4px);
+    }
+
+    .surprise {
+      position: relative;
+      padding: 42px 32px 32px;
+      text-align: center;
+    }
+
+    .surprise::before {
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(184,155,91,.3);
+      border-radius: 4px;
+      content: "";
+      pointer-events: none;
+    }
+
+    .surprise-icon {
+      display: block;
+      margin-bottom: 13px;
+      color: #b59655;
+      font: 30px/1 "Segoe UI Symbol", sans-serif;
+    }
+
+    .surprise-kicker {
+      margin: 0 0 8px;
+      color: #9c8150;
+      font: 600 10px/1.5 "Trebuchet MS", sans-serif;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .surprise h2 {
+      margin: 0;
+      font-size: 34px;
+      font-weight: 400;
+    }
+
+    .surprise-message {
+      margin: 14px 0 25px;
+      color: #5f6b61;
+      font: 16px/1.7 "Trebuchet MS", sans-serif;
+    }
+
+    .letter {
+      position: relative;
+      min-height: 150px;
+      margin: 18px 0 24px;
+      padding: 22px 20px 19px;
+      border: 1px solid rgba(181, 150, 85, .45);
+      border-radius: 3px;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent 27px,
+          rgba(181, 150, 85, .13) 28px
+        ),
+        #fffdf6;
+      box-shadow: 0 5px 14px rgba(48,50,35,.08);
+      text-align: left;
+    }
+
+    .letter::before {
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      width: 42px;
+      height: 7px;
+      transform: translateX(-50%);
+      background: #d7b66c;
+      content: "";
+      opacity: .8;
+    }
+
+    .letter-greeting {
+      margin: 0 0 12px;
+      color: #8d7040;
+      font: italic 17px/1.5 Georgia, "Times New Roman", serif;
+    }
+
+    .letter-body {
+      margin: 0;
+      color: #56665c;
+      font: 14px/1.9 "Trebuchet MS", sans-serif;
+    }
+
+    .letter-signoff {
+      margin: 15px 0 0;
+      color: #8d7040;
+      font: italic 16px/1.5 Georgia, "Times New Roman", serif;
+      text-align: right;
+    }
+
+    .close-button {
+      position: relative;
+      padding: 11px 22px;
+      border: 1px solid var(--forest);
+      border-radius: 3px;
+      color: var(--cream);
+      background: var(--forest);
+      cursor: pointer;
+      font: 600 11px/1 "Trebuchet MS", sans-serif;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .close-button:hover { background: var(--forest-deep); }
+    .close-button:focus-visible { outline: 3px solid #c7a65e; outline-offset: 3px; }
+
+    @media (max-width: 650px) {
+      body { padding: 32px 14px 38px; }
+      .intro { margin-bottom: 25px; }
+      .subtitle { max-width: 310px; font-size: 14px; }
+      .calendar-topline { font-size: 9px; letter-spacing: .1em; }
+      .days { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(58px, auto); gap: 9px; }
+      .day { min-height: 62px; gap: 5px; padding: 9px 3px; }
+      .day-mark { font-size: 11px; }
+      .calendar-footer { font-size: 11px; }
+    }
+
+    @media (min-width: 651px) and (max-height: 820px) {
+      body { padding-top: 16px; padding-bottom: 18px; }
+      .intro { margin-bottom: 13px; }
+      .eyebrow { margin-bottom: 7px; }
+      h1 { font-size: clamp(34px, 4vw, 44px); }
+      .subtitle { margin-top: 6px; font-size: 13px; }
+      .calendar-frame { padding: 14px 20px; }
+      .calendar-topline { margin-bottom: 9px; }
+      .days { grid-auto-rows: minmax(39px, auto); gap: 7px; }
+      .day { min-height: 39px; gap: 3px; padding: 5px; }
+      .day-number { font-size: 25px; }
+      .day-mark { font-size: 11px; }
+      .calendar-footer { margin-top: 10px; font-size: 11px; }
+    }
+
+    @media (max-width: 380px) {
+      body { padding-right: 12px; padding-left: 12px; }
+      .calendar-frame { padding: 16px; }
+      .days { gap: 7px; grid-auto-rows: minmax(54px, auto); }
+      .day { min-height: 58px; }
+      .day-number { font-size: 27px; }
+      .calendar-topline .ornament { letter-spacing: .15em; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="fondo-lluvia" id="fondo-lluvia" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="intro">
+      <div class="eyebrow">Una sorpresa cada día</div>
+      <h1>Un diciembre <span>para recordar</span></h1>
+      <p class="subtitle">31 pequeños regalos para llenar el mes de magia. Cada regalo se abre cuando llega su día.</p>
+    </header>
+
+    <section class="calendar-frame" aria-label="Calendario de Adviento de diciembre">
+      <div class="gift-cover" id="gift-cover">
+        <div class="gift-paper-piece gift-paper-top"></div>
+        <div class="gift-paper-piece gift-paper-bottom"></div>
+        <div class="gift-bow-piece gift-bow-top"></div>
+        <div class="gift-bow-piece gift-bow-bottom"></div>
+        <button class="gift-scissors-trigger" id="gift-scissors-trigger" type="button" aria-label="Cortar el papel para abrir el calendario" title="Pulsa las tijeras para abrir">
+          <img src="tijeras.jpg" alt="">
+        </button>
+      </div>
+      <div class="calendar-topline">
+        <span>Diciembre</span>
+        <span class="ornament" aria-hidden="true">✦ ✧ ✦</span>
+        <span>Del 1 al 31</span>
+      </div>
+      <div class="days" id="days" aria-label="Días de diciembre"></div>
+      <p class="calendar-footer"><span aria-hidden="true">✦</span> oña si vez esto es por tienes ojos <span aria-hidden="true">✦</span></p>
+    </section>
+  </main>
+
+  <dialog id="surprise-dialog" aria-labelledby="surprise-title">
+    <div class="surprise">
+      <span class="surprise-icon" id="surprise-icon" aria-hidden="true">✧</span>
+      <p class="surprise-kicker" id="surprise-kicker">Una sorpresa para ti</p>
+      <h2 id="surprise-title">Día 1</h2>
+      <p class="surprise-message" id="surprise-message"></p>
+      <article class="letter" id="day-one-letter" aria-label="Carta del día uno" hidden>
+        <p class="letter-greeting">Para Añeczia plo</p>
+        <p class="letter-body">Quiero que sepas que eres la persona mas especial de toda mi vida, por que tu eres mi vida jsjsjsj. Este regalo sera en perosna.</p>
+        <p class="letter-signoff"></p>
+      </article>
+      <form method="dialog">
+        <button class="close-button">vueno</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    const lluvia = document.getElementById("fondo-lluvia");
+    const imagenesLluvia = ["pibble1.jpg", "perro1.jpg"];
+
+    const posicionesLluvia = [3, 20, 37, 54, 71, 88];
+    for (let i = 0; i < posicionesLluvia.length; i += 1) {
+      const imagen = document.createElement("img");
+      const nombreImagen = imagenesLluvia[i % imagenesLluvia.length];
+      imagen.src = nombreImagen;
+      imagen.className = nombreImagen === "perro1.jpg" ? "gota gota-perro" : "gota";
+      imagen.style.left = `${posicionesLluvia[i]}%`;
+      imagen.style.animationDelay = `${-i * 3.5}s`;
+      lluvia.appendChild(imagen);
+    }
+
+    const messages = [
+      "Regálate cinco minutos para disfrutar de tu bebida favorita, sin ninguna prisa.",
+      "Oñaaaaa, te gusta el pozole 👉👈, jkskjakjs te amo con toda mi vida y eres lo mejor de mi alma asi como la musica oziiii",
+      "Pon tu canción favorita y baila como si nadie te estuviera mirando.",
+      "Hoy busca algo pequeño que te haga sonreír y guárdalo en la memoria.",
+      "Date permiso para descansar. También es una forma de celebrar.",
+      "Comparte un recuerdo feliz con alguien que estuvo allí contigo.",
+      "Enciende una lucecita y pide un deseo para el nuevo año.",
+      "Haz algo amable por alguien, aunque sea un detalle pequeñito.",
+      "Abrígate bien y disfruta un paseo para mirar las luces de diciembre.",
+      "Anota tres cosas sencillas por las que te sientes agradecido hoy.",
+      "Llama a esa persona con la que siempre terminas hablando de más.",
+      "Prepara algo rico y compártelo con quien tengas cerca.",
+      "Hoy la misión es reír: busca una película, un chiste o un buen recuerdo.",
+      "Date un capricho pequeño. No hace falta esperar a una ocasión especial.",
+      "Mira las estrellas un momento y recuerda lo grande que es el mundo.",
+      "Haz una foto de algo bonito de tu día. Tu propia postal de diciembre.",
+      "Dile a alguien algo que admiras de esa persona.",
+      "Pon una canción navideña y deja que la casa se llene de música.",
+      "Hoy, el mejor regalo puede ser escuchar con toda tu atención.",
+      "Regálate un ratito sin pantallas: una taza caliente y un momento tranquilo.",
+      "Recuerda un logro de este año. Mira todo lo que has avanzado.",
+      "Prepara una sorpresa sencilla para alguien que quieres.",
+      "Haz espacio para la ilusión: algo bonito está por llegar.",
+      "Que hoy no falten los abrazos, las risas y algo rico para compartir.",
+      "Elige un recuerdo favorito de este año y cuéntaselo a alguien.",
+      "Tómate el día con calma. No todo tiene que salir perfecto.",
+      "Haz una lista de cosas que te gustaría vivir el año que viene.",
+      "Comparte un deseo bonito para alguien que quieres mucho.",
+      "Celebra las pequeñas cosas: son las que hacen grande un día.",
+      "Mira cuánto has recorrido este mes. Cada día cuenta.",
+      "Cierra el año con gratitud y abre el corazón a todo lo bueno que viene."
+    ];
+
+    const decorations = ["✦", "✧", "❄", "✺", "✳", "❋"];
+    const daysContainer = document.getElementById("days");
+    const dialog = document.getElementById("surprise-dialog");
+    const title = document.getElementById("surprise-title");
+    const message = document.getElementById("surprise-message");
+    const icon = document.getElementById("surprise-icon");
+    const kicker = document.getElementById("surprise-kicker");
+    const dayOneLetter = document.getElementById("day-one-letter");
+    const closeButton = dialog.querySelector(".close-button");
+    const intro = document.querySelector(".intro");
+    const calendarFrame = document.querySelector(".calendar-frame");
+    const giftCover = document.getElementById("gift-cover");
+    const scissorsButton = document.getElementById("gift-scissors-trigger");
+    const storageKey = "calendario-adviento-dias-abiertos";
+    let openedDays = [];
+    daysContainer.inert = true;
+
+    scissorsButton.addEventListener("click", () => {
+      calendarFrame.classList.add("is-opening");
+      giftCover.classList.add("is-cutting");
+      scissorsButton.disabled = true;
+    });
+
+    giftCover.addEventListener("animationend", event => {
+      if (event.target === giftCover && event.animationName === "hide-gift-cover") {
+        daysContainer.inert = false;
+        intro.classList.add("is-visible");
+        setTimeout(() => calendarFrame.classList.remove("is-opening"), 1200);
+      }
+    });
+
+    try {
+      localStorage.removeItem(storageKey);
+    } catch (error) {
+      console.warn("No se pudo limpiar el estado anterior del calendario.", error);
+    }
+
+    const DIA_DE_PRUEBA_FUERA_DE_DICIEMBRE = 0;
+
+    function getUnlockedDay() {
+      const today = new Date();
+      return today.getMonth() === 11
+        ? today.getDate()
+        : DIA_DE_PRUEBA_FUERA_DE_DICIEMBRE;
+    }
+
+    function updateDayState(button, dayNumber, unlockedDay) {
+      const unlocked = dayNumber === unlockedDay;
+      button.classList.toggle("is-locked", !unlocked);
+      button.classList.toggle("is-opened", unlocked && openedDays.includes(dayNumber));
+      button.querySelector(".day-mark").textContent = unlocked
+        ? decorations[(dayNumber - 1) % decorations.length]
+        : "🔒";
+      button.setAttribute(
+        "aria-label",
+        unlocked
+          ? `Abrir sorpresa del día ${dayNumber}`
+          : dayNumber < unlockedDay
+            ? `Día ${dayNumber} cerrado`
+            : `Día ${dayNumber} bloqueado; se abre el ${dayNumber} de diciembre`
+      );
+    }
+
+    function openDay(dayNumber, button) {
+      const unlockedDay = getUnlockedDay();
+      closeButton.textContent = dayNumber === unlockedDay
+        ? "muy pibble fantastico"
+        : "vueno";
+      daysContainer.querySelectorAll(".day").forEach(dayButton => {
+        updateDayState(dayButton, Number(dayButton.dataset.day), unlockedDay);
+      });
+
+      if (dayNumber !== unlockedDay) {
+        dayOneLetter.hidden = true;
+        message.hidden = false;
+        icon.textContent = "🔒";
+        kicker.textContent = "Todavía no se desbloquea";
+        title.textContent = `Día ${dayNumber}`;
+        message.textContent = "No tilina aun no es el dia 👅👅";
+        dialog.showModal();
+        return;
+      }
+
+      const isDayOne = dayNumber === 1;
+      dayOneLetter.hidden = !isDayOne;
+      message.hidden = isDayOne;
+      icon.textContent = isDayOne ? "✉" : "✧";
+      kicker.textContent = isDayOne ? "El primer regalo" : "Una sorpresa para ti";
+      title.textContent = `Día ${dayNumber}`;
+      message.textContent = isDayOne ? "" : messages[dayNumber - 1];
+      dialog.showModal();
+
+      if (!openedDays.includes(dayNumber)) {
+        openedDays.push(dayNumber);
+        button.classList.add("is-opened");
+      }
+    }
+
+    const unlockedDay = getUnlockedDay();
+    for (let day = 1; day <= 31; day += 1) {
+      const button = document.createElement("button");
+      button.className = "day";
+      button.type = "button";
+      button.dataset.day = day;
+      button.innerHTML = `<span class="day-number">${day}</span><span class="day-mark" aria-hidden="true"></span>`;
+      button.addEventListener("click", () => openDay(day, button));
+      updateDayState(button, day, unlockedDay);
+      daysContainer.appendChild(button);
+    }
+  </script>
+</body>
+</html>
