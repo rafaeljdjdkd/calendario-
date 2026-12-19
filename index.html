@@ -871,17 +871,17 @@
 
     .gift-flower {
       display: block;
-      width: min(180px, 55vw);
-      max-height: 180px;
-      margin: 8px auto 14px;
-      border-radius: 12px;
+      width: min(220px, 62vw);
+      max-height: 200px;
+      margin: -18px auto 6px;
+      border-radius: 0;
       object-fit: contain;
       opacity: 0;
       transform: translateY(25px) scale(.75) rotate(-4deg);
     }
 
     .gift-flower.is-visible {
-      animation: reveal-flower 1.1s cubic-bezier(.16,.82,.24,1) 1.2s forwards;
+      animation: reveal-flower .9s cubic-bezier(.16,.82,.24,1) forwards;
     }
 
     @keyframes reveal-flower {
@@ -1021,7 +1021,7 @@
       </article>
       <section class="real-gift" id="day-seventeen-gift" aria-label="Regalo especial del día diecisiete" hidden>
         <video class="gift-video" id="gift-video" src="regalo_sin_abrir.webm" muted loop playsinline preload="auto" autoplay aria-label="Regalo cerrado"></video>
-        <img class="gift-flower" id="gift-flower" src="flor.jpg" alt="Flor" hidden>
+        <img class="gift-flower" id="gift-flower" src="flor.jpg" alt="Perrito con una rosa" hidden>
         <button class="letter-button" id="open-real-gift-button" type="button">Abrir</button>
       </section>
       <form method="dialog">
@@ -1250,10 +1250,17 @@
       giftVideo.play().catch(error => {
         console.warn("No se pudo reproducir el regalo abierto.", error);
       });
-      giftFlower.hidden = false;
+      giftFlower.hidden = true;
       giftFlower.classList.remove("is-visible");
-      void giftFlower.offsetWidth;
-      giftFlower.classList.add("is-visible");
+    });
+
+    giftVideo.addEventListener("ended", () => {
+      if (giftVideo.getAttribute("src")?.endsWith("regalo_abierto.webm")) {
+        giftFlower.hidden = false;
+        giftFlower.classList.remove("is-visible");
+        void giftFlower.offsetWidth;
+        giftFlower.classList.add("is-visible");
+      }
     });
 
     dialog.addEventListener("close", () => {
