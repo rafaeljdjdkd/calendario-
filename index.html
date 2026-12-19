@@ -1223,7 +1223,7 @@
       icon.textContent = isDayOne ? "✉" : dayNumber === 17 ? "🎁" : "✧";
       kicker.textContent = isDayOne ? "El primer regalo" : dayNumber === 17 ? "Un regalo especial" : "Una sorpresa para ti";
       title.textContent = `Día ${dayNumber}`;
-      message.textContent = isDayOne || dayNumber === 17 ? "" : messages[dayNumber - 1];
+      message.textContent = isDayOne ? "" : messages[dayNumber - 1];
       dialog.showModal();
 
       if (!openedDays.includes(dayNumber)) {
