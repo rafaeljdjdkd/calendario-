@@ -624,6 +624,251 @@
     .letter-button:hover { background: #f5eedf; }
     .letter-button:focus-visible { outline: 3px solid #c7a65e; outline-offset: 3px; }
 
+    .real-gift {
+      margin: 18px auto 20px;
+      text-align: center;
+    }
+
+    .gift-box {
+      position: relative;
+      width: 260px;
+      height: 200px;
+      margin: 12px auto 18px;
+      filter: drop-shadow(0 10px 12px rgba(48,50,35,.18));
+      perspective: 600px;
+    }
+
+    .gift-box-base {
+      position: absolute;
+      right: 25px;
+      bottom: 2px;
+      left: 25px;
+      height: 138px;
+      border: 2px solid #4a362b;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #d9b58d 0 31%, #f2d2aa 31% 69%, #c35b51 69% 100%);
+      box-shadow:
+        inset 12px 0 rgba(255,255,255,.16),
+        inset -12px 0 rgba(104,52,43,.08);
+    }
+
+    .gift-box-base::before {
+      position: absolute;
+      z-index: 2;
+      top: -12px;
+      right: -24px;
+      width: 24px;
+      height: 138px;
+      border: 2px solid #4a362b;
+      border-left: 0;
+      background: linear-gradient(90deg, #e4cba6, #c79572);
+      clip-path: polygon(0 9%, 100% 0, 100% 91%, 0 100%);
+      content: "";
+    }
+
+    .gift-box-base::after {
+      position: absolute;
+      z-index: 3;
+      bottom: -2px;
+      left: 36%;
+      width: 28%;
+      height: 140px;
+      border: 2px solid #a72e2d;
+      border-top: 0;
+      background: linear-gradient(90deg, #bf4540, #e06a62);
+      content: "";
+    }
+
+    .gift-box-lid {
+      position: absolute;
+      z-index: 2;
+      top: 40px;
+      right: 14px;
+      left: 14px;
+      height: 42px;
+      border: 3px solid #4a362b;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #dfc29f 0 31%, #f3dcba 31% 69%, #d85b54 69% 100%);
+      transition: transform 1s cubic-bezier(.18,.72,.22,1), opacity .65s ease;
+      transform-origin: center bottom;
+    }
+
+    .gift-box-lid::before {
+      position: absolute;
+      z-index: 1;
+      top: -10px;
+      right: -24px;
+      width: 24px;
+      height: 42px;
+      border: 3px solid #4a362b;
+      border-left: 0;
+      background: linear-gradient(90deg, #b93f3b 0 54%, #efddb9 54% 100%);
+      clip-path: polygon(0 24%, 100% 0, 100% 76%, 0 100%);
+      content: "";
+    }
+
+    .gift-box-lid::after {
+      position: absolute;
+      z-index: 2;
+      top: -12px;
+      left: -3px;
+      width: calc(100% + 6px);
+      height: 12px;
+      border: 3px solid #4a362b;
+      background: linear-gradient(90deg, #d3aa82 0 31%, #f1ddb9 31% 69%, #be5149 69% 100%);
+      clip-path: polygon(0 100%, 6% 20%, 94% 20%, 100% 100%);
+      content: "";
+    }
+
+    .gift-bow {
+      position: absolute;
+      z-index: 3;
+      top: -18px;
+      left: 50%;
+      width: 190px;
+      height: 100px;
+      transform: translateX(-50%);
+      pointer-events: none;
+      transition: transform 1s cubic-bezier(.18,.72,.22,1), opacity .65s ease, filter .55s ease;
+      filter: drop-shadow(0 7px 5px rgba(82,23,21,.28));
+    }
+
+    .bow-loop {
+      position: absolute;
+      top: 18px;
+      width: 82px;
+      height: 58px;
+      border: 12px solid #a92d32;
+      background: rgba(255,255,255,.06);
+      box-shadow:
+        inset 5px 4px 9px rgba(255,255,255,.13),
+        inset -5px -4px 8px rgba(74,10,12,.18),
+        0 3px 6px rgba(74,10,12,.16);
+    }
+
+    .bow-loop-left {
+      left: 12px;
+      border-radius: 70% 35% 70% 35%;
+      transform: rotate(17deg);
+      clip-path: polygon(0 0, 86% 10%, 100% 100%, 14% 82%);
+    }
+
+    .bow-loop-right {
+      right: 12px;
+      border-radius: 35% 70% 35% 70%;
+      transform: rotate(-17deg);
+      clip-path: polygon(14% 10%, 100% 0, 86% 82%, 0 100%);
+    }
+
+    .bow-knot {
+      position: absolute;
+      z-index: 3;
+      top: 32px;
+      left: 50%;
+      width: 42px;
+      height: 48px;
+      border: 2px solid #78191e;
+      border-radius: 50% 50% 45% 45%;
+      background: linear-gradient(135deg, #d14b4d, #961f25 68%, #651217);
+      transform: translateX(-50%);
+      box-shadow: inset 8px 5px 10px rgba(255,255,255,.12), 0 5px 7px rgba(74,10,12,.22);
+    }
+
+    .bow-tail {
+      position: absolute;
+      z-index: 2;
+      top: 57px;
+      left: 50%;
+      width: 88px;
+      height: 72px;
+      transform: translateX(-50%);
+    }
+
+    .bow-tail::before,
+    .bow-tail::after {
+      position: absolute;
+      top: 0;
+      width: 35px;
+      height: 68px;
+      background: linear-gradient(90deg, #85191e, #c44a48 70%, #711419);
+      clip-path: polygon(0 0, 100% 8%, 82% 100%, 50% 78%, 18% 100%);
+      content: "";
+    }
+
+    .bow-tail::before {
+      left: 8px;
+      transform: rotate(8deg);
+    }
+
+    .bow-tail::after {
+      right: 8px;
+      transform: scaleX(-1) rotate(8deg);
+    }
+
+    .bouquet-image {
+      position: absolute;
+      z-index: 4;
+      bottom: 8px;
+      left: 50%;
+      width: 150px;
+      max-height: 150px;
+      object-fit: contain;
+      transform: translate(-50%, 86px) scale(.58) rotate(-4deg);
+      opacity: 0;
+      pointer-events: none;
+      filter: drop-shadow(0 12px 10px rgba(30,84,112,.28));
+      transition:
+        transform 1.15s cubic-bezier(.16,.82,.24,1) .48s,
+        opacity .55s ease .42s,
+        filter .7s ease .7s;
+    }
+
+    .real-gift.is-open .bouquet-image:not([hidden]) {
+      transform: translate(-50%, -24px) scale(1) rotate(0);
+      opacity: 1;
+      filter: drop-shadow(0 16px 12px rgba(30,84,112,.34));
+    }
+
+    .real-gift.is-open .gift-box-lid {
+      opacity: 0;
+      transform: translate(58px, -74px) rotateX(62deg) rotateZ(16deg);
+    }
+
+    .real-gift.is-open .gift-bow {
+      opacity: 0;
+      transform: translate(-50%, -72px) rotate(-10deg) scale(.82);
+      filter: blur(3px);
+    }
+
+    .real-gift.is-open .gift-box-base {
+      animation: gift-glow 1.2s ease-out both;
+    }
+
+    @keyframes gift-glow {
+      0% { box-shadow: inset 8px 8px 18px rgba(255,255,255,.18), 0 0 0 rgba(111,190,245,0); }
+      45% { box-shadow: inset 8px 8px 18px rgba(255,255,255,.28), 0 0 28px rgba(111,190,245,.78); }
+      100% { box-shadow: inset 8px 8px 18px rgba(255,255,255,.18), 0 0 8px rgba(111,190,245,.25); }
+    }
+
+    .gift-box,
+    .gift-box-base,
+    .gift-box-lid,
+    .gift-bow,
+    .bouquet-image {
+      display: none;
+    }
+
+    .gift-video {
+      display: block;
+      width: min(290px, 82vw);
+      max-height: 230px;
+      margin: 0 auto 12px;
+      border: 0;
+      border-radius: 8px;
+      object-fit: contain;
+      background: transparent;
+    }
+
     .audio-status {
       margin: 10px 0 0;
       color: #5f6b61;
@@ -744,6 +989,10 @@
         <p class="letter-greeting">Para Añeczia plo</p>
         <p class="letter-body">Oñaaaaa, quiero decirte que a pesar que ya hemos pasado más de un año juntos siempre es divertido estar contigo, me gustan las risas, los abrazos, siempre encontramos la manera de divertirnos juntos y eres realmente especial para mi, te amo tanto que quiero ponerte a ti primero, quiero apoyarte en todo lo que pueda tu y yo juntos contra lo que venga, JSJSJJS te amo.</p>
       </article>
+      <section class="real-gift" id="day-seventeen-gift" aria-label="Regalo especial del día diecisiete" hidden>
+        <video class="gift-video" id="gift-video" src="regalo_sin_abrir.webm" muted loop playsinline preload="auto" autoplay aria-label="Regalo cerrado"></video>
+        <button class="letter-button" id="open-real-gift-button" type="button">Abrir</button>
+      </section>
       <form method="dialog">
         <button class="close-button">vueno</button>
       </form>
@@ -775,7 +1024,7 @@
     }
 
     const messages = [
-      "Regálate cinco minutos para disfrutar de tu bebida favorita, sin ninguna prisa.",
+      "Este regalo sera en persona y recuerda que te amo muchisimo y con toda mi vida.",
       "Oñaaaaa, te gusta el pozole 👉👈, jkskjakjs te amo con toda mi vida y eres lo mejor de mi alma asi como la musica oziiii",
       "Este regalo sera en persona y recuerda que te amo muchisimo y con toda mi vida.",
       "Jola jamor, te amo mucho y en serio quiero apoyarte en todo si tu quieres te enseño hasta de lo que no sé jsjsjsjsjs yo te enseñaré todo lo que sé y confía que te amo.",
@@ -784,28 +1033,22 @@
       "jejeje ayer fue 6 y hoy 7 y es un 67 oziiiiii te amo mucho mi vida tu eres mi 6 y yo tu 7 zic seven oziiii",
       "oda amod te debo unas chips u umos cupocitos de ns jsjajkskjjsa luego los vez 👉👈",
       "Oña amolcito, te ano con todo mi corazon oziiii, enserio k te adoro con toda mi vida el dia de hoy tendras papitas listas jsjsjs",
-      "Anota tres cosas sencillas por las que te sientes agradecido hoy.",
-      "Llama a esa persona con la que siempre terminas hablando de más.",
-      "Prepara algo rico y compártelo con quien tengas cerca.",
-      "Hoy la misión es reír: busca una película, un chiste o un buen recuerdo.",
-      "Date un capricho pequeño. No hace falta esperar a una ocasión especial.",
-      "Mira las estrellas un momento y recuerda lo grande que es el mundo.",
-      "Haz una foto de algo bonito de tu día. Tu propia postal de diciembre.",
-      "Dile a alguien algo que admiras de esa persona.",
-      "Pon una canción navideña y deja que la casa se llene de música.",
-      "Hoy, el mejor regalo puede ser escuchar con toda tu atención.",
-      "Regálate un ratito sin pantallas: una taza caliente y un momento tranquilo.",
-      "Recuerda un logro de este año. Mira todo lo que has avanzado.",
-      "Prepara una sorpresa sencilla para alguien que quieres.",
-      "Haz espacio para la ilusión: algo bonito está por llegar.",
-      "Que hoy no falten los abrazos, las risas y algo rico para compartir.",
-      "Elige un recuerdo favorito de este año y cuéntaselo a alguien.",
-      "Tómate el día con calma. No todo tiene que salir perfecto.",
-      "Haz una lista de cosas que te gustaría vivir el año que viene.",
-      "Comparte un deseo bonito para alguien que quieres mucho.",
-      "Celebra las pequeñas cosas: son las que hacen grande un día.",
-      "Mira cuánto has recorrido este mes. Cada día cuenta.",
-      "Cierra el año con gratitud y abre el corazón a todo lo bueno que viene."
+      "oñita amor te amo mutooooo hoy te ganaste una papitas oxiiiiii y un abrazo muyyy pibbletastico",
+      "Oñita, quiero que sepas que yo elijo cada momento contigo. Tus abrazos tienen la magia de arreglar cualquier día malo.",
+      "Te amo en cada dia de mi vida y te regalare platita osea unos pesitos akkjjajkskjas oziii",
+      "Añeczia, si hoy pudieras pedir un deseo, quiero que seas feliz para siempre.",
+      "Hoy quiero darte las gracias por estar conmigo, por aguantar mis tonterias y por hacer que la vida sea mucho mas divertida.",
+      "Jamor, eres la persona con la que quiero compartir mi vida, sueños y futuro hasta esos momentos aburridos que contigo se vuelven especiales.",
+      "recuerda que tu eres perfecta para mi para mi tus imperfecciones son mi prefeccion te amo con todo mi corazon nunca lo olvides oziiii",
+      "Mi vida, te amo por como eres: por tu forma de hablar, tus ocurrencias, tu ternura y hasta por las cositas que te hacen única.",
+      "Oña hermosa, hoy te mando un besito gigante desde lejos. Pospdata: no hagas trampa, tienes que recibirme el abrazo en persona.",
+      "Hoy quiero que sonrías porque eres importante, vales mucho y haces mis días mejores solo con estar presente.",
+      "Amorcito, seguimos construyendo recuerdos bonitos. Gracias por cada abrazo, cada plática y cada momento que hemos vivido juntos.",
+      "Hoy el regalo eres tú, pero el regalo mas bonito para mi es tenerte a mi lado. Te amo con todo mi corazón.",
+      "Mi Añeczia, quiero darte un abrazo de los que duran mucho y hacen sentir que todo va a estar bien. También un beso, jsjsjs.",
+      "Hoy celebra todo lo que hemos logrado juntos y todo lo bonito que todavía nos falta por vivir. Lo mejor viene con nosotros dos.",
+      "Oña, gracias por ser mi paz, mi risa y mi persona favorita. Hoy te amo un poquito mas que ayer y muchisimo mas que mañana.",
+      "Último día: si llegaste hasta aquí, espero que sonries. Eres una parte enorme de mi vida y quiero seguir viviendo aventuras contigo."
     ];
 
     const decorations = ["✦", "✧", "❄", "✺", "✳", "❋"];
@@ -817,6 +1060,9 @@
     const kicker = document.getElementById("surprise-kicker");
     const dayOneLetter = document.getElementById("day-one-letter");
     const dayTwoLetter = document.getElementById("day-two-letter");
+    const daySeventeenGift = document.getElementById("day-seventeen-gift");
+    const openRealGiftButton = document.getElementById("open-real-gift-button");
+    const giftVideo = document.getElementById("gift-video");
     const dayTwoLetterButton = document.getElementById("day-two-letter-button");
     const dayTwoAudioButton = document.getElementById("day-two-audio-button");
     const dayTwoAudio = document.getElementById("day-two-audio");
@@ -904,6 +1150,7 @@
       if (dayNumber > unlockedDay) {
         dayOneLetter.hidden = true;
         dayTwoLetter.hidden = true;
+        daySeventeenGift.hidden = true;
         dayTwoLetterButton.hidden = true;
         dayTwoAudioButton.hidden = true;
         message.hidden = false;
@@ -918,13 +1165,14 @@
       const isDayOne = dayNumber === 1;
       dayOneLetter.hidden = !isDayOne;
       dayTwoLetter.hidden = true;
+      daySeventeenGift.hidden = dayNumber !== 17;
       dayTwoLetterButton.hidden = dayNumber !== 2;
       dayTwoAudioButton.hidden = dayNumber !== 2;
-      message.hidden = isDayOne;
-      icon.textContent = isDayOne ? "✉" : "✧";
-      kicker.textContent = isDayOne ? "El primer regalo" : "Una sorpresa para ti";
+      message.hidden = isDayOne || dayNumber === 17;
+      icon.textContent = isDayOne ? "✉" : dayNumber === 17 ? "🎁" : "✧";
+      kicker.textContent = isDayOne ? "El primer regalo" : dayNumber === 17 ? "Un regalo especial" : "Una sorpresa para ti";
       title.textContent = `Día ${dayNumber}`;
-      message.textContent = isDayOne ? "" : messages[dayNumber - 1];
+      message.textContent = isDayOne || dayNumber === 17 ? "" : messages[dayNumber - 1];
       dialog.showModal();
 
       if (!openedDays.includes(dayNumber)) {
@@ -960,9 +1208,28 @@
       }
     });
 
+    openRealGiftButton.addEventListener("click", () => {
+      daySeventeenGift.classList.add("is-open");
+      openRealGiftButton.hidden = true;
+      giftVideo.pause();
+      giftVideo.removeAttribute("loop");
+      giftVideo.src = "regalo_abierto.webm";
+      giftVideo.load();
+      giftVideo.play().catch(error => {
+        console.warn("No se pudo reproducir el regalo abierto.", error);
+      });
+    });
+
     dialog.addEventListener("close", () => {
       dayTwoAudio.pause();
       dayTwoAudio.currentTime = 0;
+      daySeventeenGift.classList.remove("is-open");
+      openRealGiftButton.hidden = false;
+      giftVideo.pause();
+      giftVideo.setAttribute("loop", "");
+      giftVideo.src = "regalo_sin_abrir.webm";
+      giftVideo.load();
+      giftVideo.play().catch(() => {});
     });
 
     const unlockedDay = getUnlockedDay();
