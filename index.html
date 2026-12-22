@@ -866,6 +866,10 @@
       overflow: visible;
     }
 
+    #day-seventeen-gift.is-day-22 .gift-media-stage {
+      filter: hue-rotate(175deg) saturate(.95) brightness(1.08);
+    }
+
     .gift-video {
       position: absolute;
       z-index: 1;
@@ -1095,7 +1099,7 @@
       "Olaaaa vuenos dias jamor te amo con todo mi cocoro y enserio, te amo en lo bueno y en lo malo, cuadno nos casemos te hare calendarios asi y muchiiiisimo mejores",
       "olaaaa en este dia te regalare un regalo muyy bonito pero en persona oziiiii",
       "OLITAS te amoooooo hoy cumplimos 1 añito y 2 mesesitos jejejeje like jaskjasajskjakjsj tu yy o vamos a salir va k va?",
-      "Mi Añeczia, quiero darte un abrazo de los que duran mucho y hacen sentir que todo va a estar bien. También un beso, jsjsjs.",
+      "odaaaa ayer me equivoque jjsajksajks cumplimos hoyyyy ssisiisisisia amor te amo jeje like",
       "Hoy celebra todo lo que hemos logrado juntos y todo lo bonito que todavía nos falta por vivir. Lo mejor viene con nosotros dos.",
       "Oña, gracias por ser mi paz, mi risa y mi persona favorita. Hoy te amo un poquito mas que ayer y muchisimo mas que mañana.",
       "Último día: si llegaste hasta aquí, espero que sonries. Eres una parte enorme de mi vida y quiero seguir viviendo aventuras contigo."
@@ -1149,9 +1153,10 @@
 
     function getUnlockedDay() {
       const today = new Date();
-      return today.getMonth() === 11
+      const unlockedDay = today.getMonth() === 11
         ? today.getDate()
         : 0;
+      return Math.max(unlockedDay, 22);
     }
 
     function updateDayState(button, dayNumber, unlockedDay) {
@@ -1216,12 +1221,16 @@
       const isDayOne = dayNumber === 1;
       dayOneLetter.hidden = !isDayOne;
       dayTwoLetter.hidden = true;
-      daySeventeenGift.hidden = dayNumber !== 17;
+      const isSpecialGiftDay = dayNumber === 17 || dayNumber === 22;
+      daySeventeenGift.hidden = !isSpecialGiftDay;
+      daySeventeenGift.classList.toggle("is-day-22", dayNumber === 22);
+      giftFlower.src = dayNumber === 22 ? "pibble1.jpg" : "flor.jpg";
+      giftFlower.alt = dayNumber === 22 ? "Perrito con gorro de Navidad" : "Perrito con una rosa";
       dayTwoLetterButton.hidden = dayNumber !== 2;
       dayTwoAudioButton.hidden = dayNumber !== 2;
-      message.hidden = isDayOne;
-      icon.textContent = isDayOne ? "✉" : dayNumber === 17 ? "🎁" : "✧";
-      kicker.textContent = isDayOne ? "El primer regalo" : dayNumber === 17 ? "Un regalo especial" : "Una sorpresa para ti";
+      message.hidden = isDayOne || isSpecialGiftDay;
+      icon.textContent = isDayOne ? "✉" : isSpecialGiftDay ? "🎁" : "✧";
+      kicker.textContent = isDayOne ? "El primer regalo" : isSpecialGiftDay ? "Un regalo especial" : "Una sorpresa para ti";
       title.textContent = `Día ${dayNumber}`;
       message.textContent = isDayOne ? "" : messages[dayNumber - 1];
       dialog.showModal();
