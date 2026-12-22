@@ -879,19 +879,19 @@
     #day-seventeen-gift.is-day-22 .gift-day-message {
       position: absolute;
       z-index: 6;
-      top: 92px;
-      left: 56%;
-      width: 40%;
+      top: 82px;
+      left: 54%;
+      width: 38%;
       margin: 0;
       color: #405d67;
-      font-size: 12px;
-      line-height: 1.55;
+      font-size: 11px;
+      line-height: 1.45;
       text-align: left;
     }
 
     #day-seventeen-gift.is-day-22 .gift-flower {
-      left: 38%;
-      width: min(180px, 50vw);
+      left: 31%;
+      width: min(150px, 44vw);
     }
 
     .gift-video {
@@ -918,19 +918,19 @@
     #day-seventeen-gift.is-day-23 .gift-day-message {
       position: absolute;
       z-index: 6;
-      top: 92px;
-      left: 56%;
-      width: 40%;
+      top: 82px;
+      left: 54%;
+      width: 38%;
       margin: 0;
       color: #405d67;
-      font-size: 12px;
-      line-height: 1.55;
+      font-size: 11px;
+      line-height: 1.45;
       text-align: left;
     }
 
     #day-seventeen-gift.is-day-23 .gift-flower {
-      left: 38%;
-      width: min(180px, 50vw);
+      left: 31%;
+      width: min(150px, 44vw);
     }
 
     .gift-flower {
@@ -1186,6 +1186,7 @@
     const storageKey = "calendario-adviento-dias-abiertos";
     let openedDays = [];
     let giftFilterFrame = 0;
+    let lastGiftFilterTime = 0;
     daysContainer.inert = true;
 
     function updateBlueWhiteGiftFilter() {
@@ -1194,10 +1195,19 @@
         return;
       }
 
+      const now = performance.now();
+      if (now - lastGiftFilterTime < 100) {
+        giftFilterFrame = requestAnimationFrame(updateBlueWhiteGiftFilter);
+        return;
+      }
+      lastGiftFilterTime = now;
+
       const canvasContext = giftVideoCanvas.getContext("2d", { willReadFrequently: true });
-      if (giftVideoCanvas.width !== giftVideo.videoWidth || giftVideoCanvas.height !== giftVideo.videoHeight) {
-        giftVideoCanvas.width = giftVideo.videoWidth;
-        giftVideoCanvas.height = giftVideo.videoHeight;
+      const targetWidth = 320;
+      const targetHeight = Math.round(giftVideo.videoHeight * targetWidth / giftVideo.videoWidth);
+      if (giftVideoCanvas.width !== targetWidth || giftVideoCanvas.height !== targetHeight) {
+        giftVideoCanvas.width = targetWidth;
+        giftVideoCanvas.height = targetHeight;
       }
 
       canvasContext.drawImage(giftVideo, 0, 0, giftVideoCanvas.width, giftVideoCanvas.height);
@@ -1346,7 +1356,7 @@
       }
       dayTwoLetterButton.hidden = dayNumber !== 2;
       dayTwoAudioButton.hidden = dayNumber !== 2;
-      message.hidden = isDayOne || isSpecialGiftDay;
+      message.hidden = isDayOne || dayNumber === 22 || dayNumber === 23;
       icon.textContent = isDayOne ? "✉" : isSpecialGiftDay ? "🎁" : "✧";
       kicker.textContent = isDayOne ? "El primer regalo" : isSpecialGiftDay ? "Un regalo especial" : "Una sorpresa para ti";
       title.textContent = `Día ${dayNumber}`;
