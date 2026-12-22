@@ -872,8 +872,26 @@
       font: 14px/1.7 "Trebuchet MS", sans-serif;
     }
 
-    #day-seventeen-gift.is-day-22 .gift-media-stage {
+    #day-seventeen-gift.is-day-22 .gift-video {
       filter: hue-rotate(175deg) saturate(.95) brightness(1.08);
+    }
+
+    #day-seventeen-gift.is-day-22 .gift-day-message {
+      position: absolute;
+      z-index: 6;
+      top: 92px;
+      left: 56%;
+      width: 40%;
+      margin: 0;
+      color: #405d67;
+      font-size: 12px;
+      line-height: 1.55;
+      text-align: left;
+    }
+
+    #day-seventeen-gift.is-day-22 .gift-flower {
+      left: 38%;
+      width: min(180px, 50vw);
     }
 
     .gift-video {
@@ -885,6 +903,34 @@
       border: 0;
       object-fit: contain;
       background: transparent;
+    }
+
+    .gift-video-canvas {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: transparent;
+    }
+
+    #day-seventeen-gift.is-day-23 .gift-day-message {
+      position: absolute;
+      z-index: 6;
+      top: 92px;
+      left: 56%;
+      width: 40%;
+      margin: 0;
+      color: #405d67;
+      font-size: 12px;
+      line-height: 1.55;
+      text-align: left;
+    }
+
+    #day-seventeen-gift.is-day-23 .gift-flower {
+      left: 38%;
+      width: min(180px, 50vw);
     }
 
     .gift-flower {
@@ -1049,9 +1095,10 @@
       <section class="real-gift" id="day-seventeen-gift" aria-label="Regalo especial del día diecisiete" hidden>
         <div class="gift-media-stage">
           <video class="gift-video" id="gift-video" src="regalo_sin_abrir.webm" muted loop playsinline preload="auto" autoplay aria-label="Regalo cerrado"></video>
+          <canvas class="gift-video-canvas" id="gift-video-canvas" aria-label="Regalo con filtro azul" hidden></canvas>
           <img class="gift-flower" id="gift-flower" src="flor.jpg" alt="Perrito con una rosa" hidden>
+          <p class="gift-day-message" id="gift-day-message" hidden></p>
         </div>
-        <p class="gift-day-message" id="gift-day-message" hidden></p>
         <button class="letter-button" id="open-real-gift-button" type="button">Abrir</button>
       </section>
       <form method="dialog">
@@ -1107,7 +1154,7 @@
       "olaaaa en este dia te regalare un regalo muyy bonito pero en persona oziiiii",
       "OLITAS te amoooooo hoy cumplimos 1 añito y 2 mesesitos jejejeje like jaskjasajskjakjsj tu yy o vamos a salir va k va?",
       "odaaaa ayer me equivoque jjsajksajks cumplimos hoyyyy ssisiisisisia amor te amo jeje like",
-      "Hoy celebra todo lo que hemos logrado juntos y todo lo bonito que todavía nos falta por vivir. Lo mejor viene con nosotros dos.",
+      "AMOOOOOOOOOORRRR en unos dias te dare tu regalito oxiiiii",
       "Oña, gracias por ser mi paz, mi risa y mi persona favorita. Hoy te amo un poquito mas que ayer y muchisimo mas que mañana.",
       "Último día: si llegaste hasta aquí, espero que sonries. Eres una parte enorme de mi vida y quiero seguir viviendo aventuras contigo."
     ];
@@ -1124,6 +1171,7 @@
     const daySeventeenGift = document.getElementById("day-seventeen-gift");
     const openRealGiftButton = document.getElementById("open-real-gift-button");
     const giftVideo = document.getElementById("gift-video");
+    const giftVideoCanvas = document.getElementById("gift-video-canvas");
     const giftFlower = document.getElementById("gift-flower");
     const giftDayMessage = document.getElementById("gift-day-message");
     const dayTwoLetterButton = document.getElementById("day-two-letter-button");
@@ -1137,7 +1185,50 @@
     const scissorsButton = document.getElementById("gift-scissors-trigger");
     const storageKey = "calendario-adviento-dias-abiertos";
     let openedDays = [];
+    let giftFilterFrame = 0;
     daysContainer.inert = true;
+
+    function updateBlueWhiteGiftFilter() {
+      if (giftVideoCanvas.hidden || giftVideo.readyState < 2) {
+        giftFilterFrame = requestAnimationFrame(updateBlueWhiteGiftFilter);
+        return;
+      }
+
+      const canvasContext = giftVideoCanvas.getContext("2d", { willReadFrequently: true });
+      if (giftVideoCanvas.width !== giftVideo.videoWidth || giftVideoCanvas.height !== giftVideo.videoHeight) {
+        giftVideoCanvas.width = giftVideo.videoWidth;
+        giftVideoCanvas.height = giftVideo.videoHeight;
+      }
+
+      canvasContext.drawImage(giftVideo, 0, 0, giftVideoCanvas.width, giftVideoCanvas.height);
+      const imageData = canvasContext.getImageData(0, 0, giftVideoCanvas.width, giftVideoCanvas.height);
+      const pixels = imageData.data;
+      for (let i = 0; i < pixels.length; i += 4) {
+        const red = pixels[i];
+        const green = pixels[i + 1];
+        const blue = pixels[i + 2];
+        if (Math.min(red, green, blue) >= 210 && Math.max(red, green, blue) - Math.min(red, green, blue) <= 35) {
+          pixels[i] = 35;
+          pixels[i + 1] = 145;
+          pixels[i + 2] = 205;
+        }
+      }
+      canvasContext.putImageData(imageData, 0, 0);
+      giftFilterFrame = requestAnimationFrame(updateBlueWhiteGiftFilter);
+    }
+
+    function startBlueWhiteGiftFilter() {
+      cancelAnimationFrame(giftFilterFrame);
+      giftVideoCanvas.hidden = false;
+      giftVideo.hidden = true;
+      updateBlueWhiteGiftFilter();
+    }
+
+    function stopBlueWhiteGiftFilter() {
+      cancelAnimationFrame(giftFilterFrame);
+      giftVideoCanvas.hidden = true;
+      giftVideo.hidden = false;
+    }
 
     scissorsButton.addEventListener("click", () => {
       calendarFrame.classList.add("is-opening");
@@ -1164,7 +1255,7 @@
       const unlockedDay = today.getMonth() === 11
         ? today.getDate()
         : 0;
-      return Math.max(unlockedDay, 22);
+      return Math.max(unlockedDay, 23);
     }
 
     function updateDayState(button, dayNumber, unlockedDay) {
@@ -1230,15 +1321,29 @@
       const isDayOne = dayNumber === 1;
       dayOneLetter.hidden = !isDayOne;
       dayTwoLetter.hidden = true;
-      const isSpecialGiftDay = dayNumber === 17 || dayNumber === 22;
+      const isSpecialGiftDay = dayNumber === 17 || dayNumber === 22 || dayNumber === 23;
       daySeventeenGift.hidden = !isSpecialGiftDay;
       daySeventeenGift.classList.toggle("is-day-22", dayNumber === 22);
-      giftFlower.src = dayNumber === 22 ? "pibble1.jpg" : "flor.jpg";
-      giftFlower.alt = dayNumber === 22 ? "Perrito con gorro de Navidad" : "Perrito con una rosa";
-      giftDayMessage.hidden = dayNumber !== 22;
+      daySeventeenGift.classList.toggle("is-day-23", dayNumber === 23);
+      giftFlower.src = dayNumber === 22
+        ? "pibble1.jpg"
+        : dayNumber === 23
+          ? "perro1.jpg"
+          : "flor.jpg";
+      giftFlower.alt = dayNumber === 22 || dayNumber === 23
+        ? "Perrito con gorro de Navidad"
+        : "Perrito con una rosa";
+      giftDayMessage.hidden = dayNumber !== 22 && dayNumber !== 23;
       giftDayMessage.textContent = dayNumber === 22
         ? "odaaaa ayer me equivoque jjsajksajks cumplimos hoyyyy ssisiisisisia amor te amo jeje like"
-        : "";
+        : dayNumber === 23
+          ? messages[22]
+          : "";
+      if (dayNumber === 23) {
+        startBlueWhiteGiftFilter();
+      } else {
+        stopBlueWhiteGiftFilter();
+      }
       dayTwoLetterButton.hidden = dayNumber !== 2;
       dayTwoAudioButton.hidden = dayNumber !== 2;
       message.hidden = isDayOne || isSpecialGiftDay;
@@ -1291,6 +1396,9 @@
       giftVideo.play().catch(error => {
         console.warn("No se pudo reproducir el regalo abierto.", error);
       });
+      if (daySeventeenGift.classList.contains("is-day-23")) {
+        startBlueWhiteGiftFilter();
+      }
       giftFlower.hidden = true;
       giftFlower.classList.remove("is-visible");
     });
@@ -1321,8 +1429,10 @@
       dayTwoAudio.pause();
       dayTwoAudio.currentTime = 0;
       daySeventeenGift.classList.remove("is-open");
+      daySeventeenGift.classList.remove("is-day-23");
       giftDayMessage.hidden = true;
       openRealGiftButton.hidden = false;
+      stopBlueWhiteGiftFilter();
       giftVideo.pause();
       giftVideo.setAttribute("loop", "");
       giftVideo.src = "regalo_sin_abrir.webm";
