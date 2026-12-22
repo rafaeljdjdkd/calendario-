@@ -866,6 +866,12 @@
       overflow: visible;
     }
 
+    .gift-day-message {
+      margin: 6px 18px 16px;
+      color: #5f6b61;
+      font: 14px/1.7 "Trebuchet MS", sans-serif;
+    }
+
     #day-seventeen-gift.is-day-22 .gift-media-stage {
       filter: hue-rotate(175deg) saturate(.95) brightness(1.08);
     }
@@ -1045,6 +1051,7 @@
           <video class="gift-video" id="gift-video" src="regalo_sin_abrir.webm" muted loop playsinline preload="auto" autoplay aria-label="Regalo cerrado"></video>
           <img class="gift-flower" id="gift-flower" src="flor.jpg" alt="Perrito con una rosa" hidden>
         </div>
+        <p class="gift-day-message" id="gift-day-message" hidden></p>
         <button class="letter-button" id="open-real-gift-button" type="button">Abrir</button>
       </section>
       <form method="dialog">
@@ -1118,6 +1125,7 @@
     const openRealGiftButton = document.getElementById("open-real-gift-button");
     const giftVideo = document.getElementById("gift-video");
     const giftFlower = document.getElementById("gift-flower");
+    const giftDayMessage = document.getElementById("gift-day-message");
     const dayTwoLetterButton = document.getElementById("day-two-letter-button");
     const dayTwoAudioButton = document.getElementById("day-two-audio-button");
     const dayTwoAudio = document.getElementById("day-two-audio");
@@ -1207,6 +1215,7 @@
         dayOneLetter.hidden = true;
         dayTwoLetter.hidden = true;
         daySeventeenGift.hidden = true;
+        giftDayMessage.hidden = true;
         dayTwoLetterButton.hidden = true;
         dayTwoAudioButton.hidden = true;
         message.hidden = false;
@@ -1226,6 +1235,10 @@
       daySeventeenGift.classList.toggle("is-day-22", dayNumber === 22);
       giftFlower.src = dayNumber === 22 ? "pibble1.jpg" : "flor.jpg";
       giftFlower.alt = dayNumber === 22 ? "Perrito con gorro de Navidad" : "Perrito con una rosa";
+      giftDayMessage.hidden = dayNumber !== 22;
+      giftDayMessage.textContent = dayNumber === 22
+        ? "odaaaa ayer me equivoque jjsajksajks cumplimos hoyyyy ssisiisisisia amor te amo jeje like"
+        : "";
       dayTwoLetterButton.hidden = dayNumber !== 2;
       dayTwoAudioButton.hidden = dayNumber !== 2;
       message.hidden = isDayOne || isSpecialGiftDay;
@@ -1308,6 +1321,7 @@
       dayTwoAudio.pause();
       dayTwoAudio.currentTime = 0;
       daySeventeenGift.classList.remove("is-open");
+      giftDayMessage.hidden = true;
       openRealGiftButton.hidden = false;
       giftVideo.pause();
       giftVideo.setAttribute("loop", "");
