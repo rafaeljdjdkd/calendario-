@@ -908,16 +908,6 @@
       background: transparent;
     }
 
-    .gift-video-canvas {
-      position: absolute;
-      z-index: 2;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: transparent;
-    }
-
     #day-seventeen-gift.is-day-23 .gift-day-message {
       position: relative;
       z-index: 7;
@@ -1095,7 +1085,6 @@
       <section class="real-gift" id="day-seventeen-gift" aria-label="Regalo especial del día diecisiete" hidden>
         <div class="gift-media-stage">
           <video class="gift-video" id="gift-video" src="regalo_sin_abrir.webm" muted loop playsinline preload="auto" autoplay aria-label="Regalo cerrado"></video>
-          <canvas class="gift-video-canvas" id="gift-video-canvas" aria-label="Regalo con filtro azul" hidden></canvas>
           <img class="gift-flower" id="gift-flower" src="flor.jpg" alt="Perrito con una rosa" hidden>
         </div>
         <p class="gift-day-message" id="gift-day-message" hidden></p>
@@ -1171,7 +1160,6 @@
     const daySeventeenGift = document.getElementById("day-seventeen-gift");
     const openRealGiftButton = document.getElementById("open-real-gift-button");
     const giftVideo = document.getElementById("gift-video");
-    const giftVideoCanvas = document.getElementById("gift-video-canvas");
     const giftFlower = document.getElementById("gift-flower");
     const giftDayMessage = document.getElementById("gift-day-message");
     const dayTwoLetterButton = document.getElementById("day-two-letter-button");
@@ -1185,61 +1173,9 @@
     const scissorsButton = document.getElementById("gift-scissors-trigger");
     const storageKey = "calendario-adviento-dias-abiertos";
     let openedDays = [];
-    let giftFilterFrame = 0;
-    let lastGiftFilterTime = 0;
     let giftTextTimer = 0;
+    let giftDogTimer = 0;
     daysContainer.inert = true;
-
-    function updateBlueWhiteGiftFilter() {
-      if (giftVideoCanvas.hidden || giftVideo.readyState < 2) {
-        giftFilterFrame = requestAnimationFrame(updateBlueWhiteGiftFilter);
-        return;
-      }
-
-      const now = performance.now();
-      if (now - lastGiftFilterTime < 100) {
-        giftFilterFrame = requestAnimationFrame(updateBlueWhiteGiftFilter);
-        return;
-      }
-      lastGiftFilterTime = now;
-
-      const canvasContext = giftVideoCanvas.getContext("2d", { willReadFrequently: true });
-      const targetWidth = 320;
-      const targetHeight = Math.round(giftVideo.videoHeight * targetWidth / giftVideo.videoWidth);
-      if (giftVideoCanvas.width !== targetWidth || giftVideoCanvas.height !== targetHeight) {
-        giftVideoCanvas.width = targetWidth;
-        giftVideoCanvas.height = targetHeight;
-      }
-
-      canvasContext.drawImage(giftVideo, 0, 0, giftVideoCanvas.width, giftVideoCanvas.height);
-      const imageData = canvasContext.getImageData(0, 0, giftVideoCanvas.width, giftVideoCanvas.height);
-      const pixels = imageData.data;
-      for (let i = 0; i < pixels.length; i += 4) {
-        const red = pixels[i];
-        const green = pixels[i + 1];
-        const blue = pixels[i + 2];
-        if (Math.min(red, green, blue) >= 210 && Math.max(red, green, blue) - Math.min(red, green, blue) <= 35) {
-          pixels[i] = 35;
-          pixels[i + 1] = 145;
-          pixels[i + 2] = 205;
-        }
-      }
-      canvasContext.putImageData(imageData, 0, 0);
-      giftFilterFrame = requestAnimationFrame(updateBlueWhiteGiftFilter);
-    }
-
-    function startBlueWhiteGiftFilter() {
-      cancelAnimationFrame(giftFilterFrame);
-      giftVideoCanvas.hidden = false;
-      giftVideo.hidden = true;
-      updateBlueWhiteGiftFilter();
-    }
-
-    function stopBlueWhiteGiftFilter() {
-      cancelAnimationFrame(giftFilterFrame);
-      giftVideoCanvas.hidden = true;
-      giftVideo.hidden = false;
-    }
 
     scissorsButton.addEventListener("click", () => {
       calendarFrame.classList.add("is-opening");
@@ -1350,11 +1286,6 @@
         : dayNumber === 23
           ? messages[22]
           : "";
-      if (dayNumber === 23) {
-        startBlueWhiteGiftFilter();
-      } else {
-        stopBlueWhiteGiftFilter();
-      }
       dayTwoLetterButton.hidden = dayNumber !== 2;
       dayTwoAudioButton.hidden = dayNumber !== 2;
       message.hidden = isDayOne || dayNumber === 22 || dayNumber === 23;
@@ -1407,19 +1338,20 @@
       giftVideo.play().catch(error => {
         console.warn("No se pudo reproducir el regalo abierto.", error);
       });
-      if (daySeventeenGift.classList.contains("is-day-23")) {
-        startBlueWhiteGiftFilter();
-      }
-      giftFlower.hidden = false;
+      giftFlower.hidden = true;
       giftFlower.classList.remove("is-visible");
-      void giftFlower.offsetWidth;
-      giftFlower.classList.add("is-visible");
+      clearTimeout(giftDogTimer);
+      giftDogTimer = setTimeout(() => {
+        giftFlower.hidden = false;
+        void giftFlower.offsetWidth;
+        giftFlower.classList.add("is-visible");
+      }, 1200);
       if (daySeventeenGift.classList.contains("is-day-22") || daySeventeenGift.classList.contains("is-day-23")) {
         giftDayMessage.hidden = true;
         clearTimeout(giftTextTimer);
         giftTextTimer = setTimeout(() => {
           giftDayMessage.hidden = false;
-        }, 850);
+        }, 2050);
       }
     });
 
@@ -1454,7 +1386,6 @@
       giftDayMessage.hidden = true;
       clearTimeout(giftTextTimer);
       openRealGiftButton.hidden = false;
-      stopBlueWhiteGiftFilter();
       giftVideo.pause();
       giftVideo.setAttribute("loop", "");
       giftVideo.src = "regalo_sin_abrir.webm";
