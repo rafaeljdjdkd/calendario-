@@ -1202,7 +1202,7 @@
       const unlockedDay = today.getMonth() === 11
         ? today.getDate()
         : 0;
-      return Math.max(unlockedDay, 23);
+      return unlockedDay;
     }
 
     function updateDayState(button, dayNumber, unlockedDay) {
