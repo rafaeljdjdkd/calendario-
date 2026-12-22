@@ -866,10 +866,16 @@
       overflow: visible;
     }
 
+    #day-seventeen-gift.is-day-22 .gift-media-stage,
+    #day-seventeen-gift.is-day-23 .gift-media-stage {
+      width: min(320px, 82vw);
+    }
+
     .gift-day-message {
-      margin: 6px 18px 16px;
+      margin: 12px 18px 16px;
       color: #5f6b61;
       font: 14px/1.7 "Trebuchet MS", sans-serif;
+      text-align: center;
     }
 
     #day-seventeen-gift.is-day-22 .gift-video {
@@ -877,21 +883,18 @@
     }
 
     #day-seventeen-gift.is-day-22 .gift-day-message {
-      position: absolute;
-      z-index: 6;
-      top: 82px;
-      left: 54%;
-      width: 38%;
-      margin: 0;
+      position: relative;
+      z-index: 7;
+      width: min(250px, 74vw);
+      margin: 8px auto 14px;
       color: #405d67;
-      font-size: 11px;
-      line-height: 1.45;
-      text-align: left;
+      font-size: 16px;
+      line-height: 1.55;
     }
 
     #day-seventeen-gift.is-day-22 .gift-flower {
-      left: 31%;
-      width: min(150px, 44vw);
+      left: 50%;
+      width: min(180px, 54vw);
     }
 
     .gift-video {
@@ -916,21 +919,18 @@
     }
 
     #day-seventeen-gift.is-day-23 .gift-day-message {
-      position: absolute;
-      z-index: 6;
-      top: 82px;
-      left: 54%;
-      width: 38%;
-      margin: 0;
+      position: relative;
+      z-index: 7;
+      width: min(250px, 74vw);
+      margin: 8px auto 14px;
       color: #405d67;
-      font-size: 11px;
-      line-height: 1.45;
-      text-align: left;
+      font-size: 16px;
+      line-height: 1.55;
     }
 
     #day-seventeen-gift.is-day-23 .gift-flower {
-      left: 31%;
-      width: min(150px, 44vw);
+      left: 50%;
+      width: min(180px, 54vw);
     }
 
     .gift-flower {
@@ -1097,8 +1097,8 @@
           <video class="gift-video" id="gift-video" src="regalo_sin_abrir.webm" muted loop playsinline preload="auto" autoplay aria-label="Regalo cerrado"></video>
           <canvas class="gift-video-canvas" id="gift-video-canvas" aria-label="Regalo con filtro azul" hidden></canvas>
           <img class="gift-flower" id="gift-flower" src="flor.jpg" alt="Perrito con una rosa" hidden>
-          <p class="gift-day-message" id="gift-day-message" hidden></p>
         </div>
+        <p class="gift-day-message" id="gift-day-message" hidden></p>
         <button class="letter-button" id="open-real-gift-button" type="button">Abrir</button>
       </section>
       <form method="dialog">
@@ -1187,6 +1187,7 @@
     let openedDays = [];
     let giftFilterFrame = 0;
     let lastGiftFilterTime = 0;
+    let giftTextTimer = 0;
     daysContainer.inert = true;
 
     function updateBlueWhiteGiftFilter() {
@@ -1343,7 +1344,7 @@
       giftFlower.alt = dayNumber === 22 || dayNumber === 23
         ? "Perrito con gorro de Navidad"
         : "Perrito con una rosa";
-      giftDayMessage.hidden = dayNumber !== 22 && dayNumber !== 23;
+      giftDayMessage.hidden = true;
       giftDayMessage.textContent = dayNumber === 22
         ? "odaaaa ayer me equivoque jjsajksajks cumplimos hoyyyy ssisiisisisia amor te amo jeje like"
         : dayNumber === 23
@@ -1409,8 +1410,17 @@
       if (daySeventeenGift.classList.contains("is-day-23")) {
         startBlueWhiteGiftFilter();
       }
-      giftFlower.hidden = true;
+      giftFlower.hidden = false;
       giftFlower.classList.remove("is-visible");
+      void giftFlower.offsetWidth;
+      giftFlower.classList.add("is-visible");
+      if (daySeventeenGift.classList.contains("is-day-22") || daySeventeenGift.classList.contains("is-day-23")) {
+        giftDayMessage.hidden = true;
+        clearTimeout(giftTextTimer);
+        giftTextTimer = setTimeout(() => {
+          giftDayMessage.hidden = false;
+        }, 850);
+      }
     });
 
     giftVideo.addEventListener("ended", () => {
@@ -1439,8 +1449,10 @@
       dayTwoAudio.pause();
       dayTwoAudio.currentTime = 0;
       daySeventeenGift.classList.remove("is-open");
+      daySeventeenGift.classList.remove("is-day-22");
       daySeventeenGift.classList.remove("is-day-23");
       giftDayMessage.hidden = true;
+      clearTimeout(giftTextTimer);
       openRealGiftButton.hidden = false;
       stopBlueWhiteGiftFilter();
       giftVideo.pause();
