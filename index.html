@@ -944,6 +944,87 @@
       pointer-events: auto;
     }
 
+    #day-seventeen-gift.is-day-25 .gift-media-stage {
+      width: min(330px, 86vw);
+      height: 250px;
+    }
+
+    #day-seventeen-gift.is-day-25 .gift-video {
+      filter: saturate(.85) sepia(.08) hue-rotate(145deg) brightness(1.05);
+    }
+
+    #day-seventeen-gift.is-day-25 .gift-flower {
+      bottom: 8px;
+      left: 50%;
+      width: min(190px, 58vw);
+      cursor: pointer;
+      pointer-events: auto;
+      border: 5px solid rgba(255, 250, 240, .92);
+      border-radius: 18px;
+      background: #fffaf0;
+      box-shadow:
+        0 12px 24px rgba(48, 50, 35, .22),
+        0 0 0 2px rgba(215, 182, 108, .78);
+    }
+
+    #day-seventeen-gift.is-day-25 .gift-day-message {
+      position: relative;
+      z-index: 7;
+      width: min(270px, 78vw);
+      margin: 6px auto 12px;
+      color: #405d67;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .christmas-snow {
+      position: absolute;
+      z-index: 8;
+      inset: -28px -14px -12px;
+      overflow: hidden;
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .christmas-snow span {
+      position: absolute;
+      top: -20px;
+      color: #fff;
+      font-size: 13px;
+      text-shadow: 0 1px 4px rgba(72, 128, 150, .35);
+      animation: christmas-snowfall linear infinite;
+    }
+
+    @keyframes christmas-snowfall {
+      0% {
+        transform: translate3d(0, -25px, 0) rotate(0deg);
+      }
+      100% {
+        transform: translate3d(24px, 290px, 0) rotate(250deg);
+      }
+    }
+
+    #day-twenty-five-letter {
+      border-color: rgba(215, 182, 108, .7);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(215, 182, 108, .12), transparent 24px),
+        radial-gradient(circle at 88% 82%, rgba(168, 67, 61, .08), transparent 30px),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent 27px,
+          rgba(181, 150, 85, .13) 28px
+        ),
+        #fffdf6;
+    }
+
+    #day-twenty-five-letter .letter-body {
+      color: #405d67;
+      font-size: 15px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
     .gift-flower {
       position: absolute;
       z-index: 5;
@@ -1106,10 +1187,15 @@
       <article class="letter" id="day-twenty-four-letter" aria-label="Carta especial del día veinticuatro" hidden>
         <p class="letter-body">oñita amor te debo una salida entre tu y yo solos viendo peliculas aconijados y abrazados oziiiii te amo mucho mi vida hermosa. malala es navidad oxiiii te dare tu regalito cuando nos veamos</p>
       </article>
+      <article class="letter" id="day-twenty-five-letter" aria-label="Carta especial del día veinticinco" hidden>
+        <p class="letter-greeting">Feliz Navidad, Añeczia plo</p>
+        <p class="letter-body">Oña amor, siemore te eh dicho que te amo con todo mi corazon y es verdad este dia es navidad pero eso k todos los dias a tu lado realmente son hermosos y perfectos tu eres lo más bello de toda mi vida y enverdad que te amo</p>
+      </article>
       <section class="real-gift" id="day-seventeen-gift" aria-label="Regalo especial del día diecisiete" hidden>
         <div class="gift-media-stage">
           <video class="gift-video" id="gift-video" src="regalo_sin_abrir.webm" muted loop playsinline preload="auto" autoplay aria-label="Regalo cerrado"></video>
           <img class="gift-flower" id="gift-flower" src="flor.jpg" alt="Perrito con una rosa" hidden>
+          <div class="christmas-snow" id="christmas-snow" aria-hidden="true" hidden></div>
         </div>
         <p class="gift-day-message" id="gift-day-message" hidden></p>
         <button class="letter-button" id="open-real-gift-button" type="button">Abrir</button>
@@ -1169,7 +1255,7 @@
       "odaaaa ayer me equivoque jjsajksajks cumplimos hoyyyy ssisiisisisia amor te amo jeje like",
       "AMOOOOOOOOOORRRR en unos dias te dare tu regalito oxiiiii",
       "",
-      "Último día: si llegaste hasta aquí, espero que sonries. Eres una parte enorme de mi vida y quiero seguir viviendo aventuras contigo."
+      "Oña amor, siemore te eh dicho que te amo con todo mi corazon y es verdad este dia es navidad pero eso k todos los dias a tu lado realmente son hermosos y perfectos tu eres lo más bello de toda mi vida y enverdad que te amo"
     ];
 
     const decorations = ["✦", "✧", "❄", "✺", "✳", "❋"];
@@ -1182,6 +1268,8 @@
     const dayOneLetter = document.getElementById("day-one-letter");
     const dayTwoLetter = document.getElementById("day-two-letter");
     const dayTwentyFourLetter = document.getElementById("day-twenty-four-letter");
+    const dayTwentyFiveLetter = document.getElementById("day-twenty-five-letter");
+    const christmasSnow = document.getElementById("christmas-snow");
     const daySeventeenGift = document.getElementById("day-seventeen-gift");
     const openRealGiftButton = document.getElementById("open-real-gift-button");
     const giftVideo = document.getElementById("gift-video");
@@ -1197,6 +1285,18 @@
     const giftCover = document.getElementById("gift-cover");
     const scissorsButton = document.getElementById("gift-scissors-trigger");
     const storageKey = "calendario-adviento-dias-abiertos";
+
+    for (let i = 0; i < 24; i += 1) {
+      const flake = document.createElement("span");
+      flake.textContent = i % 4 === 0 ? "❄" : "✦";
+      flake.style.left = `${(i * 37) % 100}%`;
+      flake.style.animationDuration = `${5.5 + (i % 7) * 0.42}s`;
+      flake.style.animationDelay = `${-(i % 9) * 0.58}s`;
+      flake.style.fontSize = `${10 + (i % 5) * 2}px`;
+      flake.style.opacity = `${0.55 + (i % 5) * 0.09}`;
+      christmasSnow.appendChild(flake);
+    }
+
     let openedDays = [];
     let giftTextTimer = 0;
     let giftDogTimer = 0;
@@ -1223,11 +1323,7 @@
     }
 
     function getUnlockedDay() {
-      const today = new Date();
-      const unlockedDay = today.getMonth() === 11
-        ? today.getDate()
-        : 0;
-      return unlockedDay;
+      return 25;
     }
 
     function updateDayState(button, dayNumber, unlockedDay) {
@@ -1278,6 +1374,7 @@
         dayOneLetter.hidden = true;
         dayTwoLetter.hidden = true;
         dayTwentyFourLetter.hidden = true;
+        dayTwentyFiveLetter.hidden = true;
         daySeventeenGift.hidden = true;
         giftDayMessage.hidden = true;
         dayTwoLetterButton.hidden = true;
@@ -1295,23 +1392,25 @@
       dayOneLetter.hidden = !isDayOne;
       dayTwoLetter.hidden = true;
       dayTwentyFourLetter.hidden = true;
-      const isSpecialGiftDay = dayNumber === 17 || dayNumber === 22 || dayNumber === 23 || dayNumber === 24;
+      dayTwentyFiveLetter.hidden = true;
+      const isSpecialGiftDay = dayNumber === 17 || dayNumber === 22 || dayNumber === 23 || dayNumber === 24 || dayNumber === 25;
       daySeventeenGift.hidden = !isSpecialGiftDay;
       daySeventeenGift.classList.toggle("is-day-22", dayNumber === 22);
       daySeventeenGift.classList.toggle("is-day-23", dayNumber === 23);
       daySeventeenGift.classList.toggle("is-day-24", dayNumber === 24);
+      daySeventeenGift.classList.toggle("is-day-25", dayNumber === 25);
       giftFlower.src = dayNumber === 22
         ? "pibble1.jpg"
-        : dayNumber === 23 || dayNumber === 24
+        : dayNumber === 23 || dayNumber === 24 || dayNumber === 25
           ? "perro1.jpg"
           : "flor.jpg";
-      giftFlower.alt = dayNumber === 22 || dayNumber === 23 || dayNumber === 24
+      giftFlower.alt = dayNumber === 22 || dayNumber === 23 || dayNumber === 24 || dayNumber === 25
         ? "Perrito con gorro de Navidad"
         : "Perrito con una rosa";
-      if (dayNumber === 24) {
+      if (dayNumber === 24 || dayNumber === 25) {
         giftFlower.setAttribute("role", "button");
         giftFlower.setAttribute("tabindex", "0");
-        giftFlower.setAttribute("aria-label", "Abrir la carta del día 24");
+        giftFlower.setAttribute("aria-label", `Abrir la carta del día ${dayNumber}`);
       } else {
         giftFlower.removeAttribute("role");
         giftFlower.removeAttribute("tabindex");
@@ -1324,10 +1423,12 @@
           ? messages[22]
           : dayNumber === 24
             ? messages[23]
-          : "";
+            : dayNumber === 25
+              ? messages[24]
+              : "";
       dayTwoLetterButton.hidden = dayNumber !== 2;
       dayTwoAudioButton.hidden = dayNumber !== 2;
-      message.hidden = isDayOne || dayNumber === 22 || dayNumber === 23 || dayNumber === 24;
+      message.hidden = isDayOne || dayNumber === 22 || dayNumber === 23 || dayNumber === 24 || dayNumber === 25;
       icon.textContent = isDayOne ? "✉" : isSpecialGiftDay ? "🎁" : "✧";
       kicker.textContent = isDayOne ? "El primer regalo" : isSpecialGiftDay ? "Un regalo especial" : "Una sorpresa para ti";
       title.textContent = `Día ${dayNumber}`;
@@ -1399,6 +1500,14 @@
           giftDayMessage.hidden = false;
         }, 2050);
       }
+      if (daySeventeenGift.classList.contains("is-day-25")) {
+        giftDayMessage.hidden = true;
+        christmasSnow.hidden = false;
+        clearTimeout(giftTextTimer);
+        giftTextTimer = setTimeout(() => {
+          giftDayMessage.hidden = false;
+        }, 2050);
+      }
     });
 
     giftVideo.addEventListener("ended", () => {
@@ -1424,20 +1533,26 @@
     });
 
     giftFlower.addEventListener("click", () => {
-      if (!daySeventeenGift.classList.contains("is-day-24")) {
+      if (
+        !daySeventeenGift.classList.contains("is-day-24")
+        && !daySeventeenGift.classList.contains("is-day-25")
+      ) {
         return;
       }
       giftDayMessage.hidden = true;
       daySeventeenGift.hidden = true;
-      dayTwentyFourLetter.hidden = false;
+      christmasSnow.hidden = true;
+      dayTwentyFourLetter.hidden = !daySeventeenGift.classList.contains("is-day-24");
+      dayTwentyFiveLetter.hidden = !daySeventeenGift.classList.contains("is-day-25");
       icon.textContent = "✉";
       kicker.textContent = "Una carta para ti";
-      title.textContent = "Día 24";
+      title.textContent = daySeventeenGift.classList.contains("is-day-25") ? "Día 25" : "Día 24";
     });
 
     giftFlower.addEventListener("keydown", event => {
       if (
-        daySeventeenGift.classList.contains("is-day-24")
+        (daySeventeenGift.classList.contains("is-day-24")
+          || daySeventeenGift.classList.contains("is-day-25"))
         && (event.key === "Enter" || event.key === " ")
       ) {
         event.preventDefault();
@@ -1452,7 +1567,10 @@
       daySeventeenGift.classList.remove("is-day-22");
       daySeventeenGift.classList.remove("is-day-23");
       daySeventeenGift.classList.remove("is-day-24");
+      daySeventeenGift.classList.remove("is-day-25");
       dayTwentyFourLetter.hidden = true;
+      dayTwentyFiveLetter.hidden = true;
+      christmasSnow.hidden = true;
       giftDayMessage.hidden = true;
       clearTimeout(giftTextTimer);
       openRealGiftButton.hidden = false;
